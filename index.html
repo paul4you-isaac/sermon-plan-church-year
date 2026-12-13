@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교회력 설교 설계도</title>
+<meta name="description" content="교회력 한 해의 설교를 한 번에 설계하는 프로그램. 내 컴퓨터에서만 돌아갑니다.">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --paper: #ffffff;
+    --ink: #22262b;
+    --ink-2: #5b6471;
+    --ink-3: #8b949f;
+    --line: #e4e0d9;
+    --line-strong: #cdc6bb;
+    --accent: #4a2d73;
+    --accent-ink: #ffffff;
+    --violet: #7b5ea7;
+    --gold: #c2a24a;
+    --green: #5b8a5c;
+    --red: #b04a40;
+    --scarlet: #8e2f3f;
+    --black: #3a3a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181b;
+      --paper: #1d2024;
+      --ink: #e7e9ec;
+      --ink-2: #a8aeb7;
+      --ink-3: #777e88;
+      --line: #2e3339;
+      --line-strong: #454c55;
+      --accent: #a98fd4;
+      --accent-ink: #15171a;
+      --violet: #9a80c8;
+      --gold: #d4b45a;
+      --green: #6fa771;
+      --red: #d1675c;
+      --scarlet: #c2697a;
+      --black: #9aa0a8;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181b; --paper: #1d2024; --ink: #e7e9ec; --ink-2: #a8aeb7;
+    --ink-3: #777e88; --line: #2e3339; --line-strong: #454c55;
+    --accent: #a98fd4; --accent-ink: #15171a;
+    --violet: #9a80c8; --gold: #d4b45a; --green: #6fa771;
+    --red: #d1675c; --scarlet: #c2697a; --black: #9aa0a8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+                 "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 80px; }
+
+  header { padding: 72px 0 36px; border-bottom: 1px solid var(--line); }
+  .band { display: flex; gap: 4px; margin-bottom: 26px; }
+  .band i { display: block; width: 34px; height: 6px; border-radius: 3px; }
+  h1 { font-size: 34px; line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 56ch; }
+
+  .cta { margin: 32px 0 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    text-decoration: none; font-weight: 600; font-size: 16px;
+    padding: 13px 26px; border-radius: 7px;
+  }
+  .btn:hover { opacity: .9; }
+  .meta { font-size: 13px; color: var(--ink-3); }
+
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 { font-size: 20px; margin: 0 0 18px; letter-spacing: -0.01em; }
+
+  .shot { margin: 28px 0 0; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: 13px; color: var(--ink-3); padding: 10px 14px; border-top: 1px solid var(--line); }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 22px 46px; }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 2px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--paper); border: 1px solid var(--line-strong);
+    color: var(--ink-2); font-size: 14px; font-weight: 600;
+    display: grid; place-items: center;
+  }
+  ol.steps strong { display: block; font-size: 16px; margin-bottom: 2px; }
+  ol.steps p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  .points { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .point { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 18px 16px; }
+  .point h3 { font-size: 15px; margin: 0 0 6px; }
+  .point p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+  .note { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 6px; padding: 16px 18px; font-size: 15px; }
+  .note strong { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+  td code { font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+
+  footer { padding: 36px 0 0; font-size: 14px; color: var(--ink-3); }
+  a { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    header { padding-top: 48px; }
+    h1 { font-size: 27px; }
+    .lede { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="band" aria-hidden="true">
+      <i style="background:var(--violet)"></i>
+      <i style="background:var(--gold)"></i>
+      <i style="background:var(--green)"></i>
+      <i style="background:var(--red)"></i>
+      <i style="background:var(--scarlet)"></i>
+      <i style="background:var(--black)"></i>
+    </div>
+    <h1>교회력 설교 설계도</h1>
+    <p class="lede">
+      대림절부터 왕이신그리스도주일까지, 교회력 한 해의 설교를 한 번에 설계합니다.
+      절기는 자리에 두고, 그 사이에 설교 시리즈를 끼워 넣습니다.
+      2027년 설교 계획이 들어 있어서, 받은 계획을 교회에 맞게 고쳐 쓰면 됩니다.
+    </p>
+
+    <div class="cta">
+      <a class="btn" href="교회력-설교설계도.zip" download>내려받기</a>
+      <span class="meta">96KB · 맥 · 윈도우 · 무료</span>
+    </div>
+  </header>
+
+  <section>
+    <figure class="shot">
+      <img src="screen.jpg" alt="2027 교회력 해의 설교 설계도 화면. 대림절, 성탄절기, 주현 후 구간이 절기색으로 구분되어 있다. 주일 칸마다 설교 제목과 성경 구절이 채워져 있고, 주현 후 구간에는 마태복음 시리즈가 놓여 있다." loading="lazy">
+      <figcaption>처음 열었을 때의 화면입니다. 2027 교회력 해(2026-11-29 ~ 2027-11-21)의 계획이 채워져 있습니다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>무엇을 하는 프로그램인가</h2>
+    <div class="points">
+      <div class="point">
+        <h3>2027년 계획이 들어 있습니다</h3>
+        <p>2027 교회력 해를 처음 열면 59칸에 설교 제목과 성경 구절이 채워져 있습니다. 주일 52회는 성서유니온의 "2027년 SU 52주 설교를 위한 묵상 가이드"를 따랐고, 평일 절기예배는 매일성경 읽기표를 따랐습니다. 제목, 구절, 시리즈를 교회에 맞게 고쳐 쓰십시오.</p>
+      </div>
+      <div class="point">
+        <h3>절기는 자리에, 시리즈는 그 사이에</h3>
+        <p>대림·사순·부활 같은 절기는 움직이지 않는 자리입니다. 그 사이에 남는 구간에 4~7주짜리 설교 시리즈를 끼워 넣습니다. 시리즈가 절기를 가로지르면 막아 줍니다.</p>
+      </div>
+      <div class="point">
+        <h3>교회력 색이 칸마다</h3>
+        <p><span class="swatch" style="background:var(--violet)"></span>보라 기다림과 참회 ·
+           <span class="swatch" style="background:var(--gold)"></span>흰색 빛과 영광 ·
+           <span class="swatch" style="background:var(--green)"></span>녹색 생명과 성장 ·
+           <span class="swatch" style="background:var(--red)"></span>붉은색 성령과 순교 ·
+           <span class="swatch" style="background:var(--scarlet)"></span>진홍 수난 ·
+           <span class="swatch" style="background:var(--black)"></span>검정 애도</p>
+      </div>
+      <div class="point">
+        <h3>우리 교회 행사도</h3>
+        <p>교회설립기념주일·임직식·추수감사주일 같은 자체 일정을 메뉴에서 골라 넣습니다. 강단이 정해진 주일은 시리즈가 넘어가지 못합니다.</p>
+      </div>
+      <div class="point">
+        <h3>성경본문을 칸에 붙여 둡니다</h3>
+        <p>칸마다 "본문" 단추가 있습니다. 단추를 누르면 그 주일의 성경본문을 적는 칸이 펴집니다. 성경 번역본의 글에는 저작권이 있어서 성경본문은 들어 있지 않습니다. 가지고 계신 성경에서 직접 붙여 넣으십시오.</p>
+      </div>
+      <div class="point">
+        <h3>고친 내력이 남습니다</h3>
+        <p>한 번 짜고 끝이 아니라 1년 내내 고쳐 씁니다. 어느 칸을 언제 무엇에서 무엇으로 바꿨는지 남습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>설치</h2>
+    <ol class="steps">
+      <li>
+        <strong>Node.js 를 설치합니다 (처음 한 번만)</strong>
+        <p><a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> 에서 <b>LTS</b> 라고 적힌 큰 버튼을 눌러 받고, 다음·다음 눌러 설치합니다. 이미 있으면 건너뜁니다.</p>
+      </li>
+      <li>
+        <strong>받은 파일의 압축을 풉니다</strong>
+        <p>폴더 안에 실행 파일이 들어 있습니다.</p>
+      </li>
+      <li>
+        <strong>더블클릭합니다</strong>
+        <p>맥은 <code>설교설계도 실행.command</code>, 윈도우는 <code>설교설계도 실행.bat</code>.
+           검은 창이 뜨고 잠시 뒤 브라우저가 저절로 열립니다. 처음 한 번은 준비 작업에 1~2분 걸립니다.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <strong>맥에서 “확인되지 않은 개발자” 경고가 뜨면</strong> — 파일을 마우스 오른쪽 클릭 → <b>열기</b> 를 고르고, 다시 <b>열기</b> 를 누르세요. 처음 한 번만 하면 그다음부터는 더블클릭으로 열립니다.
+    </div>
+  </section>
+
+  <section>
+    <h2>알아 두실 것</h2>
+    <table>
+      <tr>
+        <th>인터넷에 올라가나요</th>
+        <td>아닙니다. 받으신 컴퓨터 안에서만 돌아갑니다. 로그인도 없고, 입력하신 내용이 어디로도 전송되지 않습니다.</td>
+      </tr>
+      <tr>
+        <th>교회력 해</th>
+        <td>1월 1일이 아니라 <b>대림절 첫 주일</b>에 시작합니다. 2027 교회력 해는 <code>2026-11-29 ~ 2027-11-21</code> 입니다. 11월 말에 켜면 이미 다음 해가 열립니다.</td>
+      </tr>
+      <tr>
+        <th>입력한 내용은 어디에</th>
+        <td><code>문서/설교설계도/&lt;교회력 해&gt;/</code> 에 저장됩니다. 프로그램 폴더 바깥이라 새 버전으로 덮어써도 남습니다. 백업은 그 폴더만 복사하시면 됩니다.</td>
+      </tr>
+      <tr>
+        <th>들어 있는 계획을 꼭 따라야 하나요</th>
+        <td>아닙니다. 들어 있는 2027년 계획은 출발점입니다. 모든 칸을 고칠 수 있고, 고친 내용은 다시 덮어써지지 않습니다. 빈 계획으로 시작하려면 처음 실행하기 전에 묶음 안의 <code>seed</code> 폴더를 지우십시오. 2027년과 2027년 12월분이 아닌 해는 빈 계획으로 열립니다.</td>
+      </tr>
+      <tr>
+        <th>전에 받아서 쓰던 분은</th>
+        <td>새 묶음으로 바꿔도 쓰던 자료는 그대로 남습니다. 이미 쓰기 시작한 해에는 들어 있는 계획이 들어가지 않습니다.</td>
+      </tr>
+    </table>
+  </section>
+
+  <footer>
+    설계 방식은 이수인 「고등어를 든 설교자」의 연간 설교 커리큘럼 작성법을 따랐습니다.
+  </footer>
+
+</div>
+</body>
+</html>
